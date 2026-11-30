@@ -138,8 +138,6 @@ brew "icdiff"
 brew "imessage-exporter"
 # Official CLI for the IPinfo IP Address API
 brew "ipinfo-cli"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.14"
 # CLI wrapper for basic network utilities on macOS - ip command
 brew "iproute2mac"
 # JQ clone focussed on correctness, speed, and simplicity
@@ -222,6 +220,8 @@ brew "progress"
 brew "pssh"
 # Password generator
 brew "pwgen"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
 # Tiny command-line DNS client with support for UDP, TCP, DoT, DoH, DoQ and ODoH
 brew "q"
 # QR Code generation
