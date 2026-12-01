@@ -172,7 +172,7 @@ alias cwd='print -rn ${(q-)PWD} | cpy'
 [ $commands[docker-compose] ] && alias dc=docker-compose
 [ $commands[docker-machine] ] && alias dm=docker-machine
 [ $commands[doggo] ] && alias dog=doggo
-(( $+commands[dust] )) && alias du=dust
+(( $+commands[dust] )) && alias du=dust && alias du1='dust -d1'
 
 (( $+commands[erd] )) && alias erd='erd --human --layout inverted --sort=name --hidden --no-ignore'
 
