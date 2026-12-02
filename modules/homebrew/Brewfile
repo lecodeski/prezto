@@ -321,16 +321,25 @@ cask "darkmodebuddy"
 cask "shayanabbas1/dbdelve/dbdelve", trusted: true
 # System-wide audio equaliser
 cask "eqmac"
+# Neo-grotesque sans serif family from Monotype
 cask "font-arial"
+# Monospaced coding typeface with ligatures and Nerd Fonts icons
 cask "font-cascadia-code-nf"
+# Commit Mono patched with Nerd Fonts developer icons
 cask "font-commit-mono-nerd-font"
+# Monospaced coding typeface with ligatures derived from Source Code Pro
 cask "font-hasklig"
+# Hasklig patched with Nerd Fonts developer icons
 cask "font-hasklug-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Forked and re-configured build of Maple Mono with Nerd Font icons
 cask "lecodeski/maple-font/font-maple-mini", trusted: true
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
+# Neo-grotesque sans serif typeface for Latin, Greek and Cyrillic
 cask "font-ubuntu"
+# Monospaced typeface for Latin, Greek and Cyrillic
 cask "font-victor-mono"
 # Pure-GPU-rendered, professional Git client
 cask "cmzy/tap/geetree", trusted: true
