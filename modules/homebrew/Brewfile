@@ -5,6 +5,7 @@ tap "bradyjoslin/sharewifi"
 tap "buo/cask-upgrade", trusted: true
 tap "cmzy/tap"
 tap "lecodeski/maple-font"
+tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
 tap "sikarugir-app/sikarugir", "https://github.com/Sikarugir-App/homebrew-sikarugir", trusted: true
 # Simple, modern, secure file encryption
 brew "age"
@@ -316,6 +317,8 @@ cask "cmux"
 cask "cool-retro-term"
 # Automatically switch between light and dark modes based on ambient light sensor
 cask "darkmodebuddy"
+# Fast, native, multi-engine database client
+cask "shayanabbas1/dbdelve/dbdelve", trusted: true
 # System-wide audio equaliser
 cask "eqmac"
 cask "font-arial"
