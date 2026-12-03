@@ -65,6 +65,8 @@ export ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=(
 export ZSH_AUTOSUGGEST_PARTIAL_ACCEPT_WIDGETS=(
         forward-word
         forward-char
+        emacs-forward-word
+        emacs-forward-word-end
         vi-forward-word
         vi-forward-word-end
         vi-forward-blank-word
@@ -89,10 +91,7 @@ test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell
 bindkey '^[[27;2;13~' autosuggest-execute       # Shift + Enter in Ghostty style
 [[ $TERMINAL_INTELLIJ != 'TRUE' ]] && bindkey '^H' backward-delete-word
 [[ $TERMINAL_INTELLIJ != 'TRUE' ]] && bindkey '^[^H' kill-whole-line
-bindkey '^f' vi-forward-word
-bindkey '^w' vi-backward-word
-bindkey '^[d' delete-word
-bindkey '^[f' forward-word
+bindkey '^@' vi-forward-word
 
 bindkey '^[[5~' history-beginning-search-backward # Page Up
 bindkey '^[[6~' history-beginning-search-forward  # Page Down
