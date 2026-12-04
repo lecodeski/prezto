@@ -29,11 +29,11 @@
 
 [diff]
 	tool = icdiff
-	guitool = lenz
+	guitool = geecompare
 
 [merge]
 	tool = vimdiff
-	guitool = lenz
+	guitool = geecompare
 
 # unset GIT_*: on cold start IDEA's Settings Sync (JGit) honors GIT_DIR/GIT_WORK_TREE
 # exported by git difftool/mergetool and checks its settings repo out into YOUR repo,
@@ -98,3 +98,8 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
+[difftool "geecompare"]
+	cmd = /Applications/GeeCompare.app/Contents/MacOS/geecompare --wait --readonly \"$LOCAL\" \"$REMOTE\"
+[mergetool "geecompare"]
+	cmd = /Applications/GeeCompare.app/Contents/MacOS/geecompare --wait \"$LOCAL\" \"$REMOTE\" \"$BASE\" -o \"$MERGED\"
+	trustExitCode = true
