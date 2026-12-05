@@ -312,8 +312,6 @@ cask "bettertouchtool"
 cask "claude-code@latest"
 # Ghostty-based terminal with vertical tabs and notifications for AI coding agents
 cask "cmux"
-# Terminal emulator mimicking the old cathode display
-cask "cool-retro-term"
 # Automatically switch between light and dark modes based on ambient light sensor
 cask "darkmodebuddy"
 # Fast, native, multi-engine database client
@@ -350,8 +348,6 @@ cask "intellij-idea"
 cask "iterm2@beta"
 # Menu bar calendar
 cask "itsycal"
-# Application-platform written in Java containing a SWT-UI
-cask "jameica"
 # Display key code, unicode value and modifier keys state for any key combination
 cask "key-codes"
 # Productivity tool
