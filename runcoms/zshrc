@@ -196,6 +196,7 @@ alias gcn='git commit --no-edit'
 alias gd='git diff --stat --patch'
 alias gdg='git difftool --gui'
 alias gds='git diff --staged'
+(( $+commands[geecompare] )) && alias giff='geecompare'
 alias gl='git l'
 alias gla="${aliases[gl]} --all"
 alias gmg="${aliases[g]} mergetool --gui"
