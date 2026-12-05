@@ -29,11 +29,11 @@
 
 [diff]
 	tool = icdiff
-	guitool = geecompare
+	guitool = lenz
 
 [merge]
 	tool = vimdiff
-	guitool = geecompare
+	guitool = lenz
 
 # unset GIT_*: on cold start IDEA's Settings Sync (JGit) honors GIT_DIR/GIT_WORK_TREE
 # exported by git difftool/mergetool and checks its settings repo out into YOUR repo,
