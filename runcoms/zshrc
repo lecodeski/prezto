@@ -313,7 +313,7 @@ if (( $+commands[mococli] )); then
   unalias e
 
   alias s='mococli timer start'
-  alias e='mococli timer stop && echo && z'
+  alias e='mococli timer stop && echo && zd'
   alias ü='mococli overtime'
   alias üm="$aliases[ü] --monthly"
 
