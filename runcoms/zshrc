@@ -402,6 +402,7 @@ if (( $+commands[claude] )); then
   fi
   cif() { ci --model=Fable --effort=xhigh "$@" }
   cih() { ci --model=Haiku --effort=low "$@" }
+  cio() { ci --model=Opus --effort=high "$@" }
   cis() { ci --model=Sonnet --effort=medium "$@" }
 
   ca() {
