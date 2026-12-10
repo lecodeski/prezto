@@ -520,6 +520,10 @@ mh() {
   zprezto-restart
 }
 
+(( $+commands[open] )) && unalias o && 'o'() {
+  open ${@:-.}
+} && compdef o=open
+
 [[ $commands[glow] ]] && [[ $commands[bat] ]] && unalias p && 'p'() {
   if [[ $1 == *.md || $1 == *.markdown || -z $1 ]] && [[ -t 0 ]]; then
     glow --pager --width 120 --line-numbers --all $1
