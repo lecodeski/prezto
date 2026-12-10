@@ -256,6 +256,8 @@ alias mv='command mv -i -v'
 alias ncdu='_ ncdu --extended --color dark'
 [ $commands[npm] ] && alias n='BROWSER=/Applications/Chromium.app/Contents/MacOS/Chromium npm'
 
+alias oi='open /Users/eugen/Library/Mobile\ Documents/com~apple~CloudDocs'
+
 [ $commands[bat] ] && alias p=bat
 (( $+commands[prettyping] )) && alias ping=prettyping && compdef prettyping=ping
 [ $commands[pstorm] ] && alias piff='pstorm diff'
