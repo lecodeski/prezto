@@ -176,6 +176,8 @@ brew "links"
 brew "mas"
 # Java-based project management
 brew "maven"
+# GitHub-style terminal Markdown viewer with big headings, diagrams, and math
+brew "mddog"
 # Mermaid.js, but headless, in Rust
 brew "merman-cli"
 # 'traceroute' and 'ping' in a single tool
