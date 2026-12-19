@@ -294,7 +294,7 @@ alias um='diskutil unmount'
 alias v=vim
 alias va='source .venv/bin/activate'
 alias vd=deactivate
-alias vs="ifconfig | grep '\-->' || ip a show utun8 2> /dev/null || scutil --nc list | grep Connected"
+alias vs="ifconfig | grep '\-->' || scutil --nc list | grep Connected"
 
 (( $+commands[links] )) && alias www=links
 
