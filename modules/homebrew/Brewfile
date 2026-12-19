@@ -294,8 +294,6 @@ brew "yt-dlp"
 brew "zsh"
 # Code editor, diff viewer, Git client and merge tool with GUI and terminal frontends
 brew "aantoniadis/lenz/lenz", trusted: true
-# Hide unwanted icons from your menu bar
-brew "artginzburg/tap/barhide", trusted: true
 # Permanent TouchID support for sudo
 brew "artginzburg/tap/sudo-touchid", trusted: true
 # Copy, QR encode or just get the password of current Wi-Fi connection
