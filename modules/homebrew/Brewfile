@@ -364,8 +364,6 @@ cask "modrinth"
 cask "nightfall"
 # Replacement for Docker Desktop
 cask "orbstack"
-# Control your Sonos system
-cask "sonos"
 # Visualise network connections on an interactive world map
 cask "tapmap"
 # Multiplayer code editor
@@ -374,6 +372,7 @@ mas "AdGuard for Safari", id: 1440147259
 mas "AllMyBatteries", id: 1621263412
 mas "Bee DICOM Viewer", id: 1590273176
 mas "Blue Planet", id: 418903397
+mas "Clic", id: 6451395577
 mas "DaisyDisk", id: 411643860
 mas "Hidden Folks", id: 1133544923
 mas "ICE Buddy", id: 1595947689
