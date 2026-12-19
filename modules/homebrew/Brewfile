@@ -375,7 +375,6 @@ mas "Blue Planet", id: 418903397
 mas "Clic", id: 6451395577
 mas "DaisyDisk", id: 411643860
 mas "Hidden Folks", id: 1133544923
-mas "ICE Buddy", id: 1595947689
 mas "iMovie", id: 408981434
 mas "LibreOffice Vanilla", id: 921923693
 mas "MeetingBar", id: 1532419400
@@ -388,6 +387,7 @@ mas "solAR", id: 1286558019
 mas "Swift Playground", id: 1496833156
 mas "Telefon", id: 406825478
 mas "Telegram", id: 747648890
+mas "Train Buddy", id: 1595947689
 mas "WhatsApp", id: 310633997
 mas "WireGuard", id: 1451685025
 mas "Xcode", id: 497799835
