@@ -1,11 +1,9 @@
 tap "aantoniadis/lenz"
 tap "artginzburg/tap", "https://github.com/artginzburg/homebrew-tap.git"
 tap "bellicose100xp/tap"
-tap "bradyjoslin/sharewifi"
 tap "buo/cask-upgrade", trusted: true
 tap "lecodeski/maple-font"
 tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
-tap "sikarugir-app/sikarugir", "https://github.com/Sikarugir-App/homebrew-sikarugir", trusted: true
 # Simple, modern, secure file encryption
 brew "age"
 # Apple Intelligence from the command-line, with OpenAi-compatible API server
@@ -296,12 +294,8 @@ brew "zsh"
 brew "aantoniadis/lenz/lenz", trusted: true
 # Permanent TouchID support for sudo
 brew "artginzburg/tap/sudo-touchid", trusted: true
-# Copy, QR encode or just get the password of current Wi-Fi connection
-brew "artginzburg/tap/wifi-pass", trusted: true
 # Interactive JSON query tool with real-time output
 brew "bellicose100xp/tap/jiq", trusted: true
-# Quickly share Wi-Fi connection info
-brew "bradyjoslin/sharewifi/sharewifi", trusted: true
 # Enable Windows-like alt-tab
 cask "alt-tab"
 # Allows connection to a computer remotely
