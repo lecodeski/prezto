@@ -270,6 +270,8 @@ brew "translate-shell"
 brew "typescript"
 # Markup-based typesetting system
 brew "typst"
+# USB hub per-port power control
+brew "uhubctl"
 # Command-line unarchiving tools supporting multiple formats
 brew "unar"
 # Extremely fast Python package installer and resolver, written in Rust
