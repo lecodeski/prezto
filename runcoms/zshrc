@@ -155,6 +155,7 @@ fi
 
 if (( $+commands[claude] )); then
   alias cc='claude'
+  alias ccc='claude --cloud'
   alias cip='ci -- "$(pst)"'
   alias cihp='cih -- "$(pst)"'
   alias cisp='cis -- "$(pst)"'
