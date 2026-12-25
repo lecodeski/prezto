@@ -352,8 +352,6 @@ cask "launchbar"
 cask "markdown-preview"
 # Online collaborative whiteboard platform
 cask "miro"
-# Minecraft modding platform
-cask "modrinth"
 # Menu bar utility for toggling dark mode
 cask "nightfall"
 # Replacement for Docker Desktop
