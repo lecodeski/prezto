@@ -14,10 +14,18 @@ GitHub shows as "Unverified".
 - **Config-based hook (`[hook "signing"]` in `runcoms/gitconfig`), not
   `core.hooksPath`** — git runs it in every repo and runs the repo's own hooks
   too. `core.hooksPath` would replace them.
-- **Check the config at `pre-commit` and `pre-merge-commit`, not the
-  signatures at `pre-push`** — simpler, no rev ranges, no stdin parsing.
-  Accepted cost: rebase and cherry-pick skip the hook — the config was checked
-  when the original commit came to exist.
+- **Check the config at `pre-commit` and `pre-merge-commit`** — a wrong config
+  fails before the first wrong commit exists.
+- **Check the signatures at `pre-push` too** — revert, cherry-pick, rebase and
+  `git am` run no `pre-commit` hook, and no hook sees `--no-gpg-sign`. The push
+  is the one gate that all commits pass.
+- **`pre-push` checks only commits that no remote has** — a foreign commit
+  arrives through a remote, so it stays out of the check. Accepted cost: a
+  foreign commit without a remote-tracking ref gets rejected —
+  `git push --no-verify` lets it through.
+- **An outgoing commit must match the current config, not just any consistent
+  identity** — this reuses the config check and needs no key lookup for each
+  commit.
 - **Rule: the committer email is a valid uid of `user.signingkey`** — this is
   the binding GitHub checks for GPG. Rejected: a central identity list with
   `includeIf` — it needs a second config for each identity.
@@ -46,4 +54,4 @@ GitHub shows as "Unverified".
 - **Bare command name in the gitconfig, found via `PATH`** — no hard-coded repo
   path. Accepted cost: a git client without the shell `PATH` cannot find the
   hook and rejects every commit — it fails closed.
-- **`git commit --no-verify` skips the hook** — accepted.
+- **`--no-verify` skips the hook at a commit and at a push** — accepted.

@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
-# pre-commit & pre-merge-commit hook
-reject() { echo "💥 commit rejected — $1 (committer email ${email:-unset}, user.signingkey ${key:-unset})" >&2; exit 1; }
+# pre-commit, pre-merge-commit & pre-push hook — git passes arguments to pre-push only
+reject() { echo "💥 rejected — $1 (committer email ${email:-unset}, user.signingkey ${key:-unset})" >&2; exit 1; }
+
+if (( $# )); then
+  outgoing=$(while read -r _ oid _ remote_oid; do
+    git rev-list --reverse --ignore-missing --no-commit-header --format='%h %G? %ce %GF' "$oid" --not "$remote_oid" --remotes
+  done)
+  [[ $outgoing ]] || exit 0
+fi
 
 ident=$(git var GIT_COMMITTER_IDENT) || reject 'git cannot build the committer ident — set user.name and user.email'
 email=${ident#*<}
@@ -12,14 +19,15 @@ key=$(git config --type=path user.signingkey)
 
 if [[ $(git config gpg.format) == ssh ]]; then
   signers=$(git config --type=path gpg.ssh.allowedSignersFile) || reject 'gpg.ssh.allowedSignersFile is unset — only it maps an email to an ssh key'
-  pubkey=$key
+  pubkey=${key#key::}
   [[ $key == key::* || $key == ssh-* ]] || pubkey=$(<"${key%.pub}.pub")
-  read -r _ blob _ <<< "${pubkey#key::}"
+  read -r _ blob _ <<< "$pubkey"
   [[ $blob ]] || reject 'cannot read the public key'
   while read -r principals rest || [[ $principals ]]; do
     [[ ,$principals, == *,"$email",* && " $rest " == *" $blob "* ]] && valid=1
   done < "$signers"
   [[ $valid ]] || reject "$signers does not map the email to the key"
+  fingerprints=$(ssh-keygen -lf - <<< "$pubkey")
 else
   gpg=$(git config --type=path gpg.openpgp.program || git config --type=path gpg.program || echo gpg)
   listing=$("$gpg" --with-colons --list-keys "$key") || reject "$gpg cannot list the key"
@@ -35,4 +43,12 @@ else
     esac
   done <<< "$listing"
   [[ $valid ]] || reject 'the email is no valid uid of the key'
+  fingerprints=$listing
 fi
+
+(( $# )) || exit 0
+# %G? of a good signature: G = trusted, U = trust unknown
+while read -r hash sig committer fingerprint; do
+  [[ $sig == [GU] && $committer == "$email" && $fingerprints == *"$fingerprint"* ]] ||
+    reject "commit $hash has signature status $sig, committer email $committer, key ${fingerprint:-none} — sign it again: git rebase -f -r $hash~"
+done <<< "$outgoing"
