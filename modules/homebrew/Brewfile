@@ -360,7 +360,6 @@ cask "orbstack"
 cask "tapmap"
 # Multiplayer code editor
 cask "zed"
-mas "AdGuard for Safari", id: 1440147259
 mas "AllMyBatteries", id: 1621263412
 mas "Bee DICOM Viewer", id: 1590273176
 mas "Blue Planet", id: 418903397
@@ -380,6 +379,7 @@ mas "Swift Playground", id: 1496833156
 mas "Telefon", id: 406825478
 mas "Telegram", id: 747648890
 mas "Train Buddy", id: 1595947689
+mas "uBlock Origin Lite", id: 6745342698
 mas "WhatsApp", id: 310633997
 mas "WireGuard", id: 1451685025
 mas "Xcode", id: 497799835
