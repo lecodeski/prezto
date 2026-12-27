@@ -53,9 +53,10 @@ Load order: `runcoms/zshenv` → `zprofile` → `zshrc` (sources `init.zsh`) →
 ## Fork policies & gotchas
 
 - design rationale — decisions, rejected alternatives, accepted costs, verified
-  non-problems — lives in docs, never inline. Settled decisions go to
-  [ADJUDICATIONS.md](ADJUDICATIONS.md).
-  Its contents are settled — reviews re-flag them only with new verified facts
+  non-problems — lives in docs, never inline.
+  Its contents are settled — reviews re-flag them only with new verified facts.
+  Settled decisions go to [ADJUDICATIONS.md](ADJUDICATIONS.md) — the file itself
+  is always out of review scope
 - repo prose is Simplified Technical English with dash-chained telegraphese.
   Dash-joined clauses count as separate sentence units, so the 25-word cap and
   the one-idea rule apply per clause, not per period. The style matches the
