@@ -89,8 +89,11 @@
 [hook "signing"]
 	event = pre-commit
 	event = pre-merge-commit
-	event = pre-push
 	command = check-signing-config
+
+[hook "signatures"]
+	event = pre-push
+	command = check-outgoing-signatures
 
 [init]
 	defaultBranch = main

@@ -208,12 +208,15 @@ In addition, the following aliases have been added:
 The module's _`bin`_ directory is appended to `PATH`, making the following
 standalone commands available:
 
+- `check-outgoing-signatures` rejects a push with a wrong signing config or
+  with a wrongly signed commit of yours — it runs as a git hook like
+  `check-signing-config`. It checks each commit that no remote has yet and
+  whose committer has your name or your email. The configured key must sign
+  the commit for the configured committer email.
 - `check-signing-config` rejects a commit or merge commit whose signing
-  config would sign it wrong — `[hook "signing"]` in
-  [`runcoms/gitconfig`](../../runcoms/gitconfig) runs it in every repo, next
-  to the repo's own hooks. At a push it also checks each commit that no remote
-  has yet — the configured key must sign it for the configured committer email.
-  The config needs `commit.gpgSign` on and a set `user.signingkey`. With gpg,
+  config would sign it wrong — [`runcoms/gitconfig`](../../runcoms/gitconfig)
+  registers it as a git hook for every repo, next to the repo's own hooks. The
+  config needs `commit.gpgSign` on and a set `user.signingkey`. With gpg,
   `user.signingkey` must name exactly one valid key able to sign — a valid uid
   of that key must carry the committer email. With `gpg.format=ssh`,
   `gpg.ssh.allowedSignersFile` must map the committer email to the key — an

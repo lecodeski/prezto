@@ -3,7 +3,7 @@
 Settled decisions of this fork — each with its verdict and reason. Reviews
 re-flag an entry only with new verified facts.
 
-## Signing check (`modules/utility/bin/check-signing-config`)
+## Signing check (`check-signing-config`, `check-outgoing-signatures`)
 
 Goal: a repo with a wrong signing config must not produce a commit that
 GitHub shows as "Unverified".
@@ -11,18 +11,23 @@ GitHub shows as "Unverified".
 - **Client-side hook, not a GitHub ruleset** — a personal account has no
   central ruleset, only one per repo. An org ruleset needs GitHub Team. The
   goal is local misconfig, and the hook catches it before the commit exists.
-- **Config-based hook (`[hook "signing"]` in `runcoms/gitconfig`), not
-  `core.hooksPath`** — git runs it in every repo and runs the repo's own hooks
-  too. `core.hooksPath` would replace them.
+- **Config-based hooks (`[hook "…"]` in `runcoms/gitconfig`), not
+  `core.hooksPath`** — git runs them in every repo and runs the repo's own
+  hooks too. `core.hooksPath` would replace them.
 - **Check the config at `pre-commit` and `pre-merge-commit`** — a wrong config
   fails before the first wrong commit exists.
 - **Check the signatures at `pre-push` too** — revert, cherry-pick, rebase and
   `git am` run no `pre-commit` hook, and no hook sees `--no-gpg-sign`. The push
   is the one gate that all commits pass.
-- **`pre-push` checks only commits that no remote has** — a foreign commit
-  arrives through a remote, so it stays out of the check. Accepted cost: a
-  foreign commit without a remote-tracking ref gets rejected —
-  `git push --no-verify` lets it through.
+- **`pre-push` checks only own commits that no remote has** — own means that
+  the committer has the configured name or the configured email. The committer
+  signs, and GitHub compares the committer email — the author can be foreign
+  after `git am` or a cherry-pick. The email alone is no filter — a commit with
+  a wrong email would count as foreign. Accepted cost: a commit with a wrong
+  name and a wrong email passes when the config is right again at the push.
+- **Two scripts, the push hook sources the config check** — no duplicated code,
+  one job for each file. Accepted cost: a wrong config rejects every push, also
+  the deletion of a remote branch.
 - **An outgoing commit must match the current config, not just any consistent
   identity** — this reuses the config check and needs no key lookup for each
   commit.

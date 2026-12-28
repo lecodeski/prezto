@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# pre-push hook
+source check-signing-config
+
+fingerprints=${listing:-$(ssh-keygen -lf - <<< "$pubkey")}
+while read -r _ oid _ remote_oid; do
+  # %G? of a good signature: G = trusted, U = trust unknown
+  while read -r hash sig committer fingerprint; do
+    [[ $sig == [GU] && $committer == "$email" && $fingerprints == *"$fingerprint"* ]] ||
+      reject "commit $hash has signature status $sig, committer email $committer, key ${fingerprint:-none} — sign it again: git rebase -f -r $hash~"
+  done < <(git rev-list --reverse --ignore-missing --no-commit-header --format='%h %G? %ce %GF' \
+    --fixed-strings --committer="${ident%% <*} <" --committer="<$email>" "$oid" --not "$remote_oid" --remotes)
+done
