@@ -22,6 +22,8 @@ compdef _gnu_generic \
   fd \
   file \
   fzf \
+  geecompare \
+  geetree \
   jiq \
   ldapsearch \
   ncdu \
