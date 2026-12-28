@@ -200,6 +200,7 @@ alias gcfa="${aliases[gcf]} --all"
 alias gcma="${aliases[gcam]}"
 alias gcn='git commit --no-edit'
 alias gd='git diff --stat --patch'
+alias gdd='git difftool --gui --dir-diff'
 alias gdg='git difftool --gui'
 alias gds='git diff --staged'
 (( $+commands[geecompare] )) && alias giff='geecompare'
