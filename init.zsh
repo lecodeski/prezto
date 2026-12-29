@@ -112,7 +112,6 @@ Try '$0 --help' for more information." ; return 1 ;;
       }
       print "  🍺 Syncing submodules" &&
         git submodule sync --recursive &&
-        git submodule foreach --recursive 'git fetch --tags' &&
         git submodule update --init --recursive || return
 
       if (( off_main )) && ! {
