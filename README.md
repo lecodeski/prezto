@@ -94,11 +94,13 @@ git submodule update --init --recursive
 ## Restarting
 
 `zprezto-restart`, the companion to [`zprezto-update`](#updating), also works
-standalone. It `exec`s a fresh zsh, keeping the login flag and the directory
-stack. Safer than a bare `exec zsh`: it refuses while suspended or background
-jobs exist (`exec` would silently kill them), and no-ops wherever `exec` would
-hit the wrong process or leave the new shell without a terminal — a subshell, a
-pipeline, redirected stdin / stdout, a non-interactive shell.
+standalone. It `exec`s a fresh zsh, keeping the login flag, the directory stack
+and the Powerlevel10k command timer — so the first prompt still shows how long
+the command took, shell startup included. Safer than a bare `exec zsh`: it
+refuses while suspended or background jobs exist (`exec` would silently kill
+them), and no-ops wherever `exec` would hit the wrong process or leave the new
+shell without a terminal — a subshell, a pipeline, redirected stdin / stdout, a
+non-interactive shell.
 
 ## Usage
 

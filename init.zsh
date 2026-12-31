@@ -17,11 +17,13 @@ if ! autoload -Uz is-at-least || ! is-at-least "$min_zsh_version"; then
 fi
 unset min_zsh_version
 
-# restore the dirstack carried across zprezto-restart's exec (producer below)
+# restore the dirstack and p10k's command timer carried across zprezto-restart's exec (producer below)
 if (( $+_ZPREZTO_DIRSTACK )); then
   dirstack=(${(ps:\n:)_ZPREZTO_DIRSTACK})
   unset _ZPREZTO_DIRSTACK
 fi
+_p9k__timer_start=$_ZPREZTO_TIMER_START
+unset _ZPREZTO_TIMER_START
 
 # lock helper for concurrency control; the acquired fd lands in $_zprezto_update_lock_fd
 # (no concurrent writers by construction: the lock itself serializes)
@@ -211,6 +213,7 @@ function zprezto-restart {
   fi
   print "♻️ Restarting shell"
   export _ZPREZTO_DIRSTACK=${(pj:\n:)dirstack}
+  export _ZPREZTO_TIMER_START=$_p9k__timer_start
   stty sane
   [[ -o login ]] && exec zsh -l
   exec zsh
