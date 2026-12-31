@@ -75,8 +75,9 @@
 	file-style = bold yellow ul
 	hunk-header-decoration-style = blue ul
 	hunk-header-line-number-style = brightblue
-        line-numbers-minus-style='brightred'
-        line-numbers-plus-style='brightwhite'
+	compact-headers = true
+	line-numbers-minus-style='brightred'
+	line-numbers-plus-style='brightwhite'
 	line-numbers-left-format = {nm:^1}│
 	line-numbers-right-format = {np:^1}│
 
