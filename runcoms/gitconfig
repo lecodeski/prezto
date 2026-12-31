@@ -82,7 +82,7 @@
 	line-numbers-right-format = {np:^1}│
 
 [delta "side-by-side"]
-	features = line-numbers side-by-side 
+	features = line-numbers side-by-side
 
 [commit]
 	gpgSign = true
@@ -94,10 +94,10 @@
 	prune = true
 	pruneTags = true
 [credential "https://github.com"]
-	helper = 
+	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [credential "https://gist.github.com"]
-	helper = 
+	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [difftool "geecompare"]
 	cmd = /Applications/GeeCompare.app/Contents/MacOS/geecompare --wait --readonly \"$LOCAL\" \"$REMOTE\"
