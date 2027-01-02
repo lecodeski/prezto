@@ -164,6 +164,7 @@ if (( $+commands[claude] )); then
   alias cmp='cm && git push'
   alias compare='\cmp'
   alias cr='claude --resume'
+  alias crd='claude --desktop --resume'
   alias ct='claude --teleport'
   alias cw='claude --worktree'
 fi
